@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AwesumVine — Loop Yourself™</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #222222;
+      font-family: Tahoma, Arial, Verdana, sans-serif;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    a {
+      color: #0033cc;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Top utility strip */
+    .top-bar {
+      background: #f4f4f4;
+      border-bottom: 1px solid #e0e0e0;
+      font-size: 11px;
+      color: #555555;
+    }
+
+    .top-bar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 4px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Header */
+    .site-header {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 10px 0 10px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .brand-link {
+      display: inline-block;
+      color: #111111;
+    }
+
+    .brand-link:hover {
+      text-decoration: none;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .logo-awesum {
+      color: #111111;
+    }
+
+    .logo-vine {
+      margin-left: 3px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      color: #ffffff;
+      font-size: 24px;
+      background: linear-gradient(180deg, #3b89eb 0%, #1d6fd8 55%, #1252a8 100%);
+      border: 1px solid #0e438a;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: #666666;
+      margin-top: 2px;
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .search-input {
+      width: 240px;
+      padding: 4px 6px;
+      border: 1px solid #b5b5b5;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 12px;
+      background: #ffffff;
+    }
+
+    .btn {
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      cursor: pointer;
+      color: #222222;
+      background: linear-gradient(180deg, #ffffff 0%, #e4e4e4 100%);
+      border: 1px solid #b3b3b3;
+    }
+
+    .btn:hover {
+      background: linear-gradient(180deg, #ffffff 0%, #d8d8d8 100%);
+    }
+
+    .btn-primary {
+      font-weight: bold;
+      color: #111111;
+      background: linear-gradient(180deg, #ffe270 0%, #ffbe2e 55%, #e69d12 100%);
+      border: 1px solid #b87b06;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #ffea8f 0%, #ffc847 55%, #eea61a 100%);
+    }
+
+    .btn-blue {
+      font-weight: bold;
+      color: #ffffff;
+      background: linear-gradient(180deg, #3b89eb 0%, #1d6fd8 100%);
+      border: 1px solid #104d9c;
+    }
+
+    .btn-active {
+      font-weight: bold;
+      color: #ffffff;
+      background: #333333;
+      border: 1px solid #111111;
+    }
+
+    /* Nav tabs */
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px 6px 0 6px;
+      background: linear-gradient(180deg, #eef4fb 0%, #dce7f5 100%);
+      border: 1px solid #c5d5ea;
+      border-bottom: 1px solid #b8c8de;
+    }
+
+    .nav-btn {
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 6px 12px;
+      border: 1px solid #b4c6de;
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, #f7fafe 0%, #e1ecf9 100%);
+      color: #003399;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: #111111;
+      border-color: #b4c6de;
+      margin-bottom: -1px;
+      padding-bottom: 7px;
+    }
+
+    /* Notice bar */
+    .notice-bar {
+      max-width: 980px;
+      margin: 8px auto 0 auto;
+      padding: 0 10px;
+    }
+
+    .notice-box {
+      background: #eef5ff;
+      border: 1px solid #9ec0ed;
+      color: #103c78;
+      padding: 6px 10px;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Two-column layout */
+    .page-wrap {
+      max-width: 980px;
+      margin: 12px auto 0 auto;
+      padding: 0 10px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .left-col {
+      width: 65%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .right-col {
+      width: 35%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Boxes */
+    .panel {
+      border: 1px solid #d8e2ee;
+      background: #ffffff;
+    }
+
+    .panel-spotlight {
+      border: 1px solid #d8e2ee;
+      background: #f7f9fc;
+    }
+
+    .panel-account {
+      border: 1px solid #d8e2ee;
+      background: #f7f9fc;
+      padding: 10px;
+    }
+
+    .panel-header {
+      padding: 6px 10px;
+      background: linear-gradient(180deg, #f3f7fc 0%, #e7eef7 100%);
+      border-bottom: 1px solid #d8e2ee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: bold;
+      color: #111111;
+    }
+
+    .panel-sub {
+      font-size: 11px;
+      color: #666666;
+    }
+
+    .panel-body {
+      padding: 10px;
+    }
+
+    /* Filter & sort bars */
+    .controls-bar {
+      padding: 7px 10px;
+      background: #fafafa;
+      border-bottom: 1px solid #e6e6e6;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .cat-btn {
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 3px;
+      border: 1px solid #cccccc;
+      background: #ffffff;
+      color: #222222;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: #1d6fd8;
+      border-color: #104d9c;
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    /* Clip cards */
+    .clips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .clips-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .clip-card {
+      border: 1px solid #dcdcdc;
+      background: #ffffff;
+      padding: 8px;
+    }
+
+    .clip-list-row {
+      border: 1px solid #dcdcdc;
+      background: #ffffff;
+      padding: 8px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .thumb-box {
+      position: relative;
+      width: 100%;
+      height: 135px;
+      background: #111111;
+      border: 1px solid #888888;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .list-thumb-box {
+      position: relative;
+      width: 145px;
+      height: 95px;
+      flex-shrink: 0;
+      background: #111111;
+      border: 1px solid #888888;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .thumb-box video,
+    .thumb-box img,
+    .list-thumb-box video,
+    .list-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dur-tag {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      background: rgba(0, 0, 0, 0.82);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 1px 4px;
+      border-radius: 2px;
+    }
+
+    .type-tag {
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      background: #1d6fd8;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: bold;
+      padding: 1px 4px;
+      border-radius: 2px;
+    }
+
+    .type-tag.gif {
+      background: #157347;
+    }
+
+    .clip-title {
+      margin: 6px 0 3px 0;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .clip-meta {
+      font-size: 11px;
+      color: #555555;
+    }
+
+    .clip-actions {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+
+    /* Spotlight layout */
+    .spotlight-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .spotlight-thumb {
+      position: relative;
+      width: 220px;
+      height: 135px;
+      flex-shrink: 0;
+      background: #111111;
+      border: 1px solid #888888;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .spotlight-thumb video,
+    .spotlight-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Sidebar items */
+    .channel-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .channel-row:last-child {
+      border-bottom: none;
+    }
+
+    .channel-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .avatar-sq {
+      width: 24px;
+      height: 24px;
+      border-radius: 2px;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .comment-item {
+      padding: 5px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 11px;
+    }
+
+    .comment-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 9px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+
+    .input-text,
+    .input-select,
+    .input-textarea {
+      width: 100%;
+      padding: 5px 6px;
+      border: 1px solid #b5b5b5;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 12px;
+      background: #ffffff;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .preview-box {
+      background: #111111;
+      border: 1px solid #777777;
+      padding: 6px;
+      text-align: center;
+      margin: 8px 0;
+    }
+
+    .preview-box video,
+    .preview-box img {
+      max-width: 100%;
+      max-height: 210px;
+      display: inline-block;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-window {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 2px solid #1d6fd8;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      padding: 7px 10px;
+      background: linear-gradient(180deg, #eef4fb 0%, #d8e5f6 100%);
+      border-bottom: 1px solid #c2d4ec;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-body {
+      padding: 10px;
+    }
+
+    .comment-list-box {
+      max-height: 150px;
+      overflow-y: auto;
+      border: 1px solid #e2e2e2;
+      background: #fafafa;
+      padding: 6px;
+      margin-top: 8px;
+    }
+
+    .empty-msg {
+      padding: 18px 10px;
+      text-align: center;
+      color: #666666;
+      font-size: 12px;
+    }
+
+    .site-footer {
+      max-width: 980px;
+      margin: 24px auto 18px auto;
+      padding: 10px;
+      border-top: 1px solid #e0e0e0;
+      text-align: center;
+      font-size: 11px;
+      color: #777777;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 780px) {
+      .page-wrap {
+        flex-direction: column;
+      }
+      .left-col,
+      .right-col {
+        width: 100%;
+      }
+      .spotlight-row,
+      .clip-list-row {
+        flex-direction: column;
+      }
+      .spotlight-thumb,
+      .list-thumb-box {
+        width: 100%;
+        height: 160px;
+      }
+      .clips-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        width: 165px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div><strong>AwesumVine</strong> — 10-Second Clip &amp; GIF Sharing</div>
+      <div id="top-session-bar"></div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER & NAVIGATION -->
+  <header class="site-header">
+    <div class="header-top">
+      <a href="#home" class="brand-link" onclick="setTab('home'); return false;">
+        <div class="logo-row">
+          <span class="logo-awesum">Awesum</span><span class="logo-vine">Vine</span>
+        </div>
+        <div class="logo-sub">Loop Yourself™</div>
+      </a>
+
+      <form class="search-form" onsubmit="handleSearchSubmit(event)">
+        <input id="search-input" type="text" class="search-input" placeholder="Search clips, GIFs, channels..." oninput="handleSearchInput(this.value)" />
+        <button type="submit" class="btn">Search</button>
+      </form>
+    </div>
+
+    <nav class="main-nav">
+      <button type="button" id="nav-home" class="nav-btn active" onclick="setTab('home')">Home</button>
+      <button type="button" id="nav-subscriptions" class="nav-btn" onclick="setTab('subscriptions')">Subscriptions</button>
+      <button type="button" id="nav-channels" class="nav-btn" onclick="setTab('channels')">Channels</button>
+      <button type="button" id="nav-mychannel" class="nav-btn" onclick="setTab('mychannel')">My Channel</button>
+      <button type="button" id="nav-upload" class="nav-btn" onclick="setTab('upload')">Upload</button>
+      <button type="button" id="nav-gif" class="nav-btn" onclick="setTab('gif')">GIF Studio</button>
+    </nav>
+  </header>
+
+  <!-- STATUS NOTICE BAR -->
+  <div id="notice-wrapper" class="notice-bar hidden">
+    <div class="notice-box">
+      <span id="notice-text"></span>
+      <button type="button" class="btn" onclick="clearNotice()">X</button>
+    </div>
+  </div>
+
+  <!-- TWO-COLUMN MAIN CONTENT -->
+  <div class="page-wrap">
+    <main class="left-col">
+
+      <!-- FEED VIEW (Home / Subscriptions / My Channel) -->
+      <div id="view-feed">
+        <!-- 1. FEATURED CLIP SPOTLIGHT -->
+        <section id="spotlight-panel" class="panel-spotlight">
+          <div class="panel-header">
+            <h2 class="panel-title">Featured Clip Spotlight</h2>
+            <span class="panel-sub">Latest on AwesumVine</span>
+          </div>
+          <div id="spotlight-content" class="panel-body"></div>
+        </section>
+
+        <!-- 2. CLIPS BEING WATCHED NOW -->
+        <section class="panel" style="margin-top: 14px;">
+          <div class="panel-header">
+            <h2 id="feed-heading" class="panel-title">Clips Being Watched Now</h2>
+            <div style="display: flex; gap: 4px; flex-wrap: wrap;">
+              <button type="button" id="sort-newest" class="btn btn-active" onclick="setSort('newest')">Newest</button>
+              <button type="button" id="sort-views" class="btn" onclick="setSort('views')">Most Viewed</button>
+              <button type="button" id="sort-likes" class="btn" onclick="setSort('likes')">Most Liked</button>
+              <button type="button" id="btn-list-mode" class="btn" onclick="toggleListView()">List View</button>
+            </div>
+          </div>
+
+          <div class="controls-bar" id="category-filters">
+            <button type="button" class="cat-btn active" data-cat="All" onclick="setCategory('All')">All</button>
+            <button type="button" class="cat-btn" data-cat="Gaming" onclick="setCategory('Gaming')">Gaming</button>
+            <button type="button" class="cat-btn" data-cat="Comedy" onclick="setCategory('Comedy')">Comedy</button>
+            <button type="button" class="cat-btn" data-cat="Music" onclick="setCategory('Music')">Music</button>
+            <button type="button" class="cat-btn" data-cat="Tech & Tutorials" onclick="setCategory('Tech & Tutorials')">Tech &amp; Tutorials</button>
+            <button type="button" class="cat-btn" data-cat="Other" onclick="setCategory('Other')">Other</button>
+          </div>
+
+          <div id="clips-container" class="panel-body"></div>
+        </section>
+      </div>
+
+      <!-- CHANNELS DIRECTORY VIEW -->
+      <section id="view-channels" class="panel hidden">
+        <div class="panel-header">
+          <h2 class="panel-title">Channels</h2>
+          <span class="panel-sub">Registered accounts</span>
+        </div>
+        <div id="channels-directory-body" class="panel-body"></div>
+      </section>
+
+      <!-- UPLOAD 10S VIDEO VIEW -->
+      <section id="view-upload" class="panel hidden">
+        <div class="panel-header">
+          <h2 class="panel-title">Upload 10-Second Video Clip</h2>
+          <span class="panel-sub">Max 10.0s loop • Saved to IndexedDB</span>
+        </div>
+        <form class="panel-body" onsubmit="handleVideoPublish(event)">
+          <div class="form-group">
+            <label for="video-file-input">Video File (MP4, WebM, OGG, MOV)</label>
+            <input id="video-file-input" type="file" accept="video/*" onchange="handleVideoFileChange(event)" required />
+          </div>
+
+          <div id="video-trim-controls" class="hidden">
+            <div class="preview-box">
+              <video id="video-trim-preview" muted playsinline></video>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="trim-start">Start Time: <span id="trim-start-val">0.0s</span></label>
+                <input id="trim-start" type="range" min="0" max="0" step="0.1" value="0" oninput="updateTrimRange()" />
+              </div>
+              <div class="form-group">
+                <label for="trim-length">Clip Length (1.0s – 10.0s): <span id="trim-length-val">10.0s</span></label>
+                <input id="trim-length" type="range" min="1.0" max="10.0" step="0.1" value="10.0" oninput="updateTrimRange()" />
+              </div>
+            </div>
+            <div class="panel-sub" id="trim-window-summary" style="margin-bottom: 8px;">Loop window: 0.0s to 10.0s (10.0s)</div>
+          </div>
+
+          <div class="form-group">
+            <label for="video-title">Title</label>
+            <input id="video-title" type="text" class="input-text" maxlength="80" required placeholder="Clip title" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="video-category">Category</label>
+              <select id="video-category" class="input-select">
+                <option value="Gaming">Gaming</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Music">Music</option>
+                <option value="Tech & Tutorials">Tech &amp; Tutorials</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Uploader</label>
+              <div id="video-uploader-label" class="input-text" style="background:#f4f4f4;"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="video-desc">Description</label>
+            <textarea id="video-desc" rows="2" class="input-textarea" maxlength="220" placeholder="Short description"></textarea>
+          </div>
+
+          <button type="submit" id="btn-publish-video" class="btn btn-primary">Publish 10s Clip</button>
+        </form>
+      </section>
+
+      <!-- GIF STUDIO VIEW (Upload .gif OR Convert 10s Video Clip to Animated GIF) -->
+      <section id="view-gif" class="panel hidden">
+        <div class="panel-header">
+          <h2 class="panel-title">GIF Studio — Upload .GIF or Convert Video to GIF</h2>
+          <span class="panel-sub">Browser Canvas GIF Encoder</span>
+        </div>
+        <form class="panel-body" onsubmit="handleGifPublish(event)">
+          <div class="form-group">
+            <label for="gif-source-input">Choose a .GIF file OR a Video file to convert to GIF</label>
+            <input id="gif-source-input" type="file" accept="image/gif,video/*" onchange="handleGifSourceChange(event)" required />
+          </div>
+
+          <!-- Video-to-GIF trimmer when a video is chosen -->
+          <div id="gif-convert-controls" class="hidden">
+            <div class="preview-box">
+              <video id="gif-source-video" muted playsinline></video>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="gif-trim-start">GIF Start: <span id="gif-start-val">0.0s</span></label>
+                <input id="gif-trim-start" type="range" min="0" max="0" step="0.1" value="0" oninput="updateGifTrimRange()" />
+              </div>
+              <div class="form-group">
+                <label for="gif-trim-len">GIF Duration (1.0s – 10.0s): <span id="gif-len-val">4.0s</span></label>
+                <input id="gif-trim-len" type="range" min="1.0" max="10.0" step="0.5" value="4.0" oninput="updateGifTrimRange()" />
+              </div>
+            </div>
+            <div style="margin-bottom: 10px;">
+              <button type="button" id="btn-encode-gif" class="btn btn-blue" onclick="encodeVideoToGif()">Convert Clip to Animated GIF</button>
+              <span id="gif-encode-progress" class="panel-sub" style="margin-left: 8px;"></span>
+            </div>
+          </div>
+
+          <!-- Resulting GIF Preview -->
+          <div id="gif-result-box" class="hidden">
+            <div class="preview-box">
+              <img id="gif-result-img" alt="GIF preview" />
+            </div>
+            <div id="gif-result-info" class="panel-sub" style="margin-bottom: 8px;"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="gif-title">GIF Title</label>
+            <input id="gif-title" type="text" class="input-text" maxlength="80" required placeholder="Animated GIF title" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="gif-category">Category</label>
+              <select id="gif-category" class="input-select">
+                <option value="Gaming">Gaming</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Music">Music</option>
+                <option value="Tech & Tutorials">Tech &amp; Tutorials</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Uploader</label>
+              <div id="gif-uploader-label" class="input-text" style="background:#f4f4f4;"></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="gif-desc">Description</label>
+            <textarea id="gif-desc" rows="2" class="input-textarea" maxlength="220" placeholder="Short description"></textarea>
+          </div>
+
+          <button type="submit" id="btn-publish-gif" class="btn btn-primary">Publish GIF</button>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-col">
+      <!-- 1. ACCOUNT / LOOP YOURSELF BOX -->
+      <div id="sidebar-account" class="panel-account"></div>
+
+      <!-- 2. TOP CHANNELS -->
+      <section class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Top Channels</h3>
+          <a href="#channels" onclick="setTab('channels'); return false;" style="font-size:11px;">All</a>
+        </div>
+        <div id="sidebar-channels" class="panel-body"></div>
+      </section>
+
+      <!-- 3. RECENT COMMUNITY COMMENTS -->
+      <section class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title">Recent Community Comments</h3>
+        </div>
+        <div id="sidebar-comments" class="panel-body"></div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    &copy; 2009&ndash;2010 AwesumVine &mdash; Loop Yourself&trade;
+  </footer>
+
+  <!-- MANDATORY AUTH MODAL (Login / Register) -->
+  <div id="auth-modal" class="modal-backdrop">
+    <div class="modal-window" style="max-width: 400px;">
+      <div class="modal-header">
+        <strong id="auth-modal-title">AwesumVine Account Required</strong>
+      </div>
+      <div class="modal-body">
+        <p style="margin: 0 0 10px 0; font-size: 11px; color: #444444;">
+          Create an account or sign in to upload 10s clips and GIFs, like, subscribe, and comment.
+        </p>
+
+        <div style="display: flex; gap: 6px; margin-bottom: 10px;">
+          <button type="button" id="auth-mode-login" class="btn btn-active" onclick="switchAuthMode('login')">Sign In</button>
+          <button type="button" id="auth-mode-register" class="btn" onclick="switchAuthMode('register')">Register</button>
+        </div>
+
+        <div id="auth-error" style="display:none; color:#b30000; background:#ffe6e6; border:1px solid #e09999; padding:5px 7px; font-size:11px; margin-bottom:8px;"></div>
+
+        <form onsubmit="handleAuthSubmit(event)">
+          <div class="form-group">
+            <label for="auth-username">Username</label>
+            <input id="auth-username" type="text" class="input-text" required minlength="2" maxlength="20" pattern="[A-Za-z0-9_]+" placeholder="Letters, numbers, _" />
+          </div>
+
+          <div class="form-group">
+            <label for="auth-password">Password</label>
+            <input id="auth-password" type="password" class="input-text" required minlength="3" maxlength="40" placeholder="Password" />
+          </div>
+
+          <div id="auth-register-extra" class="hidden">
+            <div class="form-group">
+              <label for="auth-color">Channel Badge Color</label>
+              <input id="auth-color" type="color" value="#1d6fd8" />
+            </div>
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="width: 100%; padding: 6px;">Sign In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIP WATCH MODAL -->
+  <div id="watch-modal" class="modal-backdrop" onclick="handleWatchBackdropClick(event)">
+    <div class="modal-window">
+      <div class="modal-header">
+        <strong id="watch-title" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Clip Title</strong>
+        <button type="button" class="btn" onclick="closeWatchModal()">Close</button>
+      </div>
+      <div class="modal-body">
+        <div id="watch-stage" class="preview-box" style="margin-top:0;"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          <div class="clip-meta" id="watch-meta"></div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" id="watch-like-btn" class="btn"></button>
+            <button type="button" id="watch-sub-btn" class="btn hidden"></button>
+            <button type="button" id="watch-del-btn" class="btn hidden" style="color:#a00000;">Delete</button>
+          </div>
+        </div>
+
+        <p id="watch-desc" style="margin: 0 0 10px 0; font-size: 12px; color: #222222;"></p>
+
+        <form onsubmit="handleWatchCommentSubmit(event)" style="display:flex; gap:6px;">
+          <input id="watch-comment-input" type="text" class="input-text" maxlength="200" required placeholder="Add a comment..." />
+          <button type="submit" class="btn btn-blue">Post</button>
+        </form>
+
+        <div id="watch-comments-list" class="comment-list-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STORAGE KEYS & INDEXEDDB SETUP
+    // =========================================================================
+    const STORE_KEY = 'awesumvine_v1_data';
+    const DB_NAME = 'AwesumVineDB';
+    const DB_STORE = 'blobs';
+    let dbPromise = null;
+
+    function getDB() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+      return dbPromise;
+    }
+
+    async function putBlob(id, blob) {
+      const db = await getDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).put(blob, id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getBlob(id) {
+      const db = await getDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, 'readonly');
+        const req = tx.objectStore(DB_STORE).get(id);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function removeBlob(id) {
+      const db = await getDB();
+      return new Promise((resolve) => {
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    }
+
+    // =========================================================================
+    // STATE (ZERO DUMMY ACCOUNTS OR FAKE CLIPS)
+    // =========================================================================
+    const state = {
+      currentUser: null,
+      users: [], // { username, passwordHash, initials, color, subscriptions: [] }
+      clips: [], // { id, title, desc, category, mediaType, duration, startSec, author, views, likes: [], createdAt, dateStr, comments: [] }
+      tab: 'home',
+      category: 'All',
+      sort: 'newest',
+      listView: false,
+      search: ''
+    };
+
+    const blobUrls = {};
+    let authMode = 'login';
+    let activeWatchId = null;
+
+    function loadMeta() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        state.users = Array.isArray(parsed.users) ? parsed.users : [];
+        state.clips = Array.isArray(parsed.clips) ? parsed.clips : [];
+        if (parsed.currentUser && state.users.some(u => u.username === parsed.currentUser)) {
+          state.currentUser = parsed.currentUser;
+        }
+      } catch (err) {
+        console.error('Failed to read localStorage:', err);
+      }
+    }
+
+    function saveMeta() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify({
+          currentUser: state.currentUser,
+          users: state.users,
+          clips: state.clips
+        }));
+      } catch (err) {
+        console.error('Failed to write localStorage:', err);
+      }
+    }
+
+    async function hydrateBlobs() {
+      for (const clip of state.clips) {
+        if (!blobUrls[clip.id]) {
+          const blob = await getBlob(clip.id);
+          if (blob) {
+            blobUrls[clip.id] = URL.createObjectURL(blob);
+          }
+        }
+      }
+    }
+
+    // Simple deterministic password hash for localStorage accounts
+    function hashPassword(password) {
+      let h = 2166136261;
+      for (let i = 0; i < password.length; i++) {
+        h ^= password.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16);
+    }
+
+    function getCurrentUser() {
+      if (!state.currentUser) return null;
+      return state.users.find(u => u.username === state.currentUser) || null;
+    }
+
+    function requireAccount() {
+      if (!getCurrentUser()) {
+        openAuthModal('login');
+        return false;
+      }
+      return true;
+    }
+
+    // =========================================================================
+    // AUTHENTICATION MODAL & ACCOUNT ACTIONS
+    // =========================================================================
+    function openAuthModal(mode) {
+      switchAuthMode(mode || (state.users.length ? 'login' : 'register'));
+      document.getElementById('auth-error').style.display = 'none';
+      document.getElementById('auth-modal').classList.add('open');
+    }
+
+    function closeAuthModalIfAuthed() {
+      if (getCurrentUser()) {
+        document.getElementById('auth-modal').classList.remove('open');
+      }
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('auth-mode-login').className = isReg ? 'btn' : 'btn btn-active';
+      document.getElementById('auth-mode-register').className = isReg ? 'btn btn-active' : 'btn';
+      document.getElementById('auth-register-extra').classList.toggle('hidden', !isReg);
+      document.getElementById('auth-modal-title').textContent = isReg ? 'Create AwesumVine Account' : 'Sign In to AwesumVine';
+      document.getElementById('auth-submit-btn').textContent = isReg ? 'Create Account' : 'Sign In';
+      document.getElementById('auth-error').style.display = 'none';
+    }
+
+    function showAuthError(msg) {
+      const el = document.getElementById('auth-error');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const username = document.getElementById('auth-username').value.trim();
+      const password = document.getElementById('auth-password').value;
+      if (!username || !password) return;
+
+      const pwHash = hashPassword(password);
+
+      if (authMode === 'register') {
+        const exists = state.users.some(u => u.username.toLowerCase() === username.toLowerCase());
+        if (exists) {
+          showAuthError('Username is already taken.');
+          return;
+        }
+        const color = document.getElementById('auth-color').value || '#1d6fd8';
+        const newUser = {
+          username,
+          passwordHash: pwHash,
+          initials: username.slice(0, 2).toUpperCase(),
+          color,
+          subscriptions: []
+        };
+        state.users.push(newUser);
+        state.currentUser = newUser.username;
+        saveMeta();
+        document.getElementById('auth-username').value = '';
+        document.getElementById('auth-password').value = '';
+        closeAuthModalIfAuthed();
+        renderAll();
+        setNotice('Account created. Welcome, ' + newUser.username + '!');
+      } else {
+        const user = state.users.find(u => u.username.toLowerCase() === username.toLowerCase());
+        if (!user || user.passwordHash !== pwHash) {
+          showAuthError('Invalid username or password.');
+          return;
+        }
+        state.currentUser = user.username;
+        saveMeta();
+        document.getElementById('auth-username').value = '';
+        document.getElementById('auth-password').value = '';
+        closeAuthModalIfAuthed();
+        renderAll();
+        setNotice('Signed in as ' + user.username + '.');
+      }
+    }
+
+    function signOut() {
+      closeWatchModal();
+      state.currentUser = null;
+      state.tab = 'home';
+      saveMeta();
+      renderAll();
+      openAuthModal('login');
+    }
+
+    // =========================================================================
+    // 10-SECOND VIDEO UPLOAD & TRIMMING (INDEXEDDB)
+    // =========================================================================
+    let videoFileBlob = null;
+    let videoPreviewUrl = null;
+    let videoRawDuration = 10;
+    let videoTrimStart = 0;
+    let videoTrimLength = 10;
+
+    function handleVideoFileChange(e) {
+      if (!requireAccount()) return;
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (videoPreviewUrl) URL.revokeObjectURL(videoPreviewUrl);
+      videoFileBlob = file;
+      videoPreviewUrl = URL.createObjectURL(file);
+
+      const vid = document.getElementById('video-trim-preview');
+      vid.src = videoPreviewUrl;
+      document.getElementById('video-trim-controls').classList.remove('hidden');
+
+      if (!document.getElementById('video-title').value.trim()) {
+        document.getElementById('video-title').value = file.name.replace(/\.[^/.]+$/, '').slice(0, 70);
+      }
+
+      vid.onloadedmetadata = () => {
+        videoRawDuration = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 10;
+        videoTrimStart = 0;
+        videoTrimLength = Math.min(10, Math.max(1, Number(videoRawDuration.toFixed(1))));
+
+        const startInput = document.getElementById('trim-start');
+        const lenInput = document.getElementById('trim-length');
+        startInput.min = '0';
+        startInput.max = Math.max(0, Number((videoRawDuration - 1).toFixed(1)));
+        startInput.value = '0';
+
+        lenInput.min = '1.0';
+        lenInput.max = Math.min(10, Math.max(1, Number(videoRawDuration.toFixed(1))));
+        lenInput.value = videoTrimLength.toFixed(1);
+
+        updateTrimRange();
+        vid.currentTime = 0;
+        vid.play().catch(() => {});
+      };
+
+      vid.ontimeupdate = () => {
+        if (vid.currentTime >= videoTrimStart + videoTrimLength) {
+          vid.currentTime = videoTrimStart;
+        }
+      };
+    }
+
+    function updateTrimRange() {
+      const startInput = document.getElementById('trim-start');
+      const lenInput = document.getElementById('trim-length');
+
+      videoTrimStart = parseFloat(startInput.value) || 0;
+      const maxAllowedLen = Math.min(10, Math.max(1, videoRawDuration - videoTrimStart));
+      let chosenLen = parseFloat(lenInput.value) || 10;
+      if (chosenLen > maxAllowedLen) chosenLen = maxAllowedLen;
+      if (chosenLen < 1) chosenLen = 1;
+
+      videoTrimLength = Number(chosenLen.toFixed(1));
+      lenInput.max = maxAllowedLen.toFixed(1);
+      lenInput.value = videoTrimLength.toFixed(1);
+
+      const endSec = Math.min(videoRawDuration, videoTrimStart + videoTrimLength);
+      document.getElementById('trim-start-val').textContent = videoTrimStart.toFixed(1) + 's';
+      document.getElementById('trim-length-val').textContent = videoTrimLength.toFixed(1) + 's';
+      document.getElementById('trim-window-summary').textContent =
+        'Loop window: ' + videoTrimStart.toFixed(1) + 's to ' + endSec.toFixed(1) + 's (' + videoTrimLength.toFixed(1) + 's max 10s)';
+
+      const vid = document.getElementById('video-trim-preview');
+      if (vid.readyState >= 1) {
+        vid.currentTime = videoTrimStart;
+      }
+    }
+
+    async function handleVideoPublish(e) {
+      e.preventDefault();
+      if (!requireAccount()) return;
+      if (!videoFileBlob) {
+        setNotice('Choose a video file first.');
+        return;
+      }
+
+      const title = document.getElementById('video-title').value.trim();
+      const category = document.getElementById('video-category').value;
+      const desc = document.getElementById('video-desc').value.trim();
+      if (!title) return;
+
+      const btn = document.getElementById('btn-publish-video');
+      btn.disabled = true;
+
+      try {
+        const id = 'clip_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        await putBlob(id, videoFileBlob);
+        blobUrls[id] = URL.createObjectURL(videoFileBlob);
+
+        const now = new Date();
+        state.clips.unshift({
+          id,
+          title,
+          desc,
+          category,
+          mediaType: 'video',
+          duration: videoTrimLength,
+          startSec: videoTrimStart,
+          author: state.currentUser,
+          views: 1,
+          likes: [],
+          createdAt: Date.now(),
+          dateStr: now.toLocaleDateString(),
+          comments: []
+        });
+
+        saveMeta();
+        document.getElementById('video-file-input').value = '';
+        document.getElementById('video-title').value = '';
+        document.getElementById('video-desc').value = '';
+        document.getElementById('video-trim-controls').classList.add('hidden');
+        videoFileBlob = null;
+
+        setTab('home');
+        renderAll();
+        setNotice('Published 10s video clip "' + title + '".');
+      } catch (err) {
+        setNotice('Could not save video to IndexedDB.');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // GIF STUDIO: UPLOAD .GIF OR CONVERT VIDEO TO ANIMATED GIF (CANVAS + LZW)
+    // =========================================================================
+    let gifReadyBlob = null;
+    let gifPreviewUrl = null;
+    let gifSourceVideoBlob = null;
+    let gifSourceVideoUrl = null;
+    let gifSourceDuration = 10;
+    let gifStartSec = 0;
+    let gifLenSec = 4;
+
+    function handleGifSourceChange(e) {
+      if (!requireAccount()) return;
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (gifPreviewUrl) URL.revokeObjectURL(gifPreviewUrl);
+      if (gifSourceVideoUrl) URL.revokeObjectURL(gifSourceVideoUrl);
+      gifReadyBlob = null;
+      gifSourceVideoBlob = null;
+
+      if (!document.getElementById('gif-title').value.trim()) {
+        document.getElementById('gif-title').value = file.name.replace(/\.[^/.]+$/, '').slice(0, 70);
+      }
+
+      if (file.type === 'image/gif' || file.name.toLowerCase().endsWith('.gif')) {
+        document.getElementById('gif-convert-controls').classList.add('hidden');
+        gifReadyBlob = file;
+        gifPreviewUrl = URL.createObjectURL(file);
+        document.getElementById('gif-result-img').src = gifPreviewUrl;
+        document.getElementById('gif-result-info').textContent = 'Ready .GIF file (' + (file.size / 1024).toFixed(1) + ' KB)';
+        document.getElementById('gif-result-box').classList.remove('hidden');
+      } else {
+        document.getElementById('gif-result-box').classList.add('hidden');
+        gifSourceVideoBlob = file;
+        gifSourceVideoUrl = URL.createObjectURL(file);
+        const vid = document.getElementById('gif-source-video');
+        vid.src = gifSourceVideoUrl;
+        document.getElementById('gif-convert-controls').classList.remove('hidden');
+
+        vid.onloadedmetadata = () => {
+          gifSourceDuration = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 10;
+          gifStartSec = 0;
+          gifLenSec = Math.min(10, Math.max(1, Math.min(4, Number(gifSourceDuration.toFixed(1)))));
+
+          const startEl = document.getElementById('gif-trim-start');
+          const lenEl = document.getElementById('gif-trim-len');
+          startEl.min = '0';
+          startEl.max = Math.max(0, Number((gifSourceDuration - 1).toFixed(1)));
+          startEl.value = '0';
+
+          lenEl.min = '1.0';
+          lenEl.max = Math.min(10, Math.max(1, Number(gifSourceDuration.toFixed(1))));
+          lenEl.value = gifLenSec.toFixed(1);
+
+          updateGifTrimRange();
+          vid.currentTime = 0;
+        };
+      }
+    }
+
+    function updateGifTrimRange() {
+      const startEl = document.getElementById('gif-trim-start');
+      const lenEl = document.getElementById('gif-trim-len');
+
+      gifStartSec = parseFloat(startEl.value) || 0;
+      const maxLen = Math.min(10, Math.max(1, gifSourceDuration - gifStartSec));
+      let len = parseFloat(lenEl.value) || 4;
+      if (len > maxLen) len = maxLen;
+      if (len < 1) len = 1;
+
+      gifLenSec = Number(len.toFixed(1));
+      lenEl.max = maxLen.toFixed(1);
+      lenEl.value = gifLenSec.toFixed(1);
+
+      document.getElementById('gif-start-val').textContent = gifStartSec.toFixed(1) + 's';
+      document.getElementById('gif-len-val').textContent = gifLenSec.toFixed(1) + 's';
+
+      const vid = document.getElementById('gif-source-video');
+      if (vid.readyState >= 1) vid.currentTime = gifStartSec;
+    }
+
+    function seekVideo(video, t) {
+      return new Promise((resolve) => {
+        if (Math.abs(video.currentTime - t) < 0.02) return resolve();
+        const onSeeked = () => {
+          video.removeEventListener('seeked', onSeeked);
+          resolve();
+        };
+        video.addEventListener('seeked', onSeeked);
+        video.currentTime = Math.min(t, Math.max(0, (video.duration || t) - 0.05));
+      });
+    }
+
+    // Minimal pure-JS GIF89a encoder using a 216-color 6x6x6 cube + grayscale ramp
+    function encodeFramesToGifBlob(frames, width, height, delayCs) {
+      const out = [];
+      const pushByte = (b) => out.push(b & 0xff);
+      const pushWord = (w) => {
+        pushByte(w & 0xff);
+        pushByte((w >> 8) & 0xff);
+      };
+      const pushStr = (s) => {
+        for (let i = 0; i < s.length; i++) pushByte(s.charCodeAt(i));
+      };
+
+      const palette = [];
+      const steps = [0, 51, 102, 153, 204, 255];
+      for (let r = 0; r < 6; r++) {
+        for (let g = 0; g < 6; g++) {
+          for (let b = 0; b < 6; b++) {
+            palette.push([steps[r], steps[g], steps[b]]);
+          }
+        }
+      }
+      for (let i = 0; i < 40; i++) {
+        const v = Math.round((i / 39) * 255);
+        palette.push([v, v, v]);
+      }
+
+      pushStr('GIF89a');
+      pushWord(width);
+      pushWord(height);
+      pushByte(0xf7); // 256 global colors, 8-bit color resolution
+      pushByte(0);
+      pushByte(0);
+
+      for (let i = 0; i < 256; i++) {
+        pushByte(palette[i][0]);
+        pushByte(palette[i][1]);
+        pushByte(palette[i][2]);
+      }
+
+      // Netscape 2.0 infinite loop extension
+      pushByte(0x21);
+      pushByte(0xff);
+      pushByte(0x0b);
+      pushStr('NETSCAPE2.0');
+      pushByte(0x03);
+      pushByte(0x01);
+      pushWord(0);
+      pushByte(0x00);
+
+      const pixelCount = width * height;
+
+      for (let f = 0; f < frames.length; f++) {
+        const rgba = frames[f];
+        pushByte(0x21);
+        pushByte(0xf9);
+        pushByte(0x04);
+        pushByte(0x00);
+        pushWord(delayCs);
+        pushByte(0x00);
+        pushByte(0x00);
+
+        pushByte(0x2c);
+        pushWord(0);
+        pushWord(0);
+        pushWord(width);
+        pushWord(height);
+        pushByte(0x00);
+
+        const idxPixels = new Uint8Array(pixelCount);
+        for (let p = 0, i = 0; i < pixelCount; i++, p += 4) {
+          const ri = Math.round(rgba[p] / 51);
+          const gi = Math.round(rgba[p + 1] / 51);
+          const bi = Math.round(rgba[p + 2] / 51);
+          idxPixels[i] = ri * 36 + gi * 6 + bi;
+        }
+
+        // LZW compression (min code size = 8)
+        const minCode = 8;
+        pushByte(minCode);
+        const clearCode = 256;
+        const eoiCode = 257;
+        let nextCode = 258;
+        let codeSize = 9;
+        let dict = new Map();
+        const bytes = [];
+        let buf = 0;
+        let bits = 0;
+
+        const writeCode = (code) => {
+          buf |= (code << bits);
+          bits += codeSize;
+          while (bits >= 8) {
+            bytes.push(buf & 0xff);
+            buf >>= 8;
+            bits -= 8;
+          }
+        };
+
+        writeCode(clearCode);
+        let cur = idxPixels[0];
+
+        for (let i = 1; i < pixelCount; i++) {
+          const k = idxPixels[i];
+          const key = (cur << 8) | k;
+          if (dict.has(key)) {
+            cur = dict.get(key);
+          } else {
+            writeCode(cur);
+            if (nextCode < 4096) {
+              dict.set(key, nextCode++);
+              if (nextCode > (1 << codeSize) && codeSize < 12) {
+                codeSize++;
+              }
+            } else {
+              writeCode(clearCode);
+              dict.clear();
+              nextCode = 258;
+              codeSize = 9;
+            }
+            cur = k;
+          }
+        }
+
+        writeCode(cur);
+        writeCode(eoiCode);
+        if (bits > 0) bytes.push(buf & 0xff);
+
+        for (let i = 0; i < bytes.length; i += 255) {
+          const slice = bytes.slice(i, i + 255);
+          pushByte(slice.length);
+          for (let b = 0; b < slice.length; b++) pushByte(slice[b]);
+        }
+        pushByte(0x00);
+      }
+
+      pushByte(0x3b);
+      return new Blob([new Uint8Array(out)], { type: 'image/gif' });
+    }
+
+    async function encodeVideoToGif() {
+      if (!requireAccount()) return;
+      const vid = document.getElementById('gif-source-video');
+      if (!gifSourceVideoBlob || vid.readyState < 1) {
+        setNotice('Select a video first.');
+        return;
+      }
+
+      const btn = document.getElementById('btn-encode-gif');
+      const prog = document.getElementById('gif-encode-progress');
+      btn.disabled = true;
+
+      const vw = vid.videoWidth || 320;
+      const vh = vid.videoHeight || 180;
+      const w = Math.min(240, vw);
+      const h = Math.max(1, Math.round((vh / vw) * w));
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+      const fps = 6;
+      const totalFrames = Math.max(3, Math.min(60, Math.round(gifLenSec * fps)));
+      const stepSec = gifLenSec / totalFrames;
+      const delayCs = Math.max(2, Math.round(100 / fps));
+      const frames = [];
+
+      for (let i = 0; i < totalFrames; i++) {
+        prog.textContent = 'Capturing frame ' + (i + 1) + '/' + totalFrames + '...';
+        await seekVideo(vid, gifStartSec + i * stepSec);
+        ctx.drawImage(vid, 0, 0, w, h);
+        frames.push(ctx.getImageData(0, 0, w, h).data);
+        await new Promise(r => setTimeout(r, 0));
+      }
+
+      prog.textContent = 'Encoding GIF...';
+      await new Promise(r => setTimeout(r, 10));
+      gifReadyBlob = encodeFramesToGifBlob(frames, w, h, delayCs);
+
+      if (gifPreviewUrl) URL.revokeObjectURL(gifPreviewUrl);
+      gifPreviewUrl = URL.createObjectURL(gifReadyBlob);
+
+      document.getElementById('gif-result-img').src = gifPreviewUrl;
+      document.getElementById('gif-result-info').textContent =
+        'Encoded GIF (' + w + 'x' + h + ', ' + (gifReadyBlob.size / 1024).toFixed(1) + ' KB)';
+      document.getElementById('gif-result-box').classList.remove('hidden');
+
+      prog.textContent = 'Done.';
+      btn.disabled = false;
+    }
+
+    async function handleGifPublish(e) {
+      e.preventDefault();
+      if (!requireAccount()) return;
+      if (!gifReadyBlob) {
+        setNotice('Upload a .GIF or click "Convert Clip to Animated GIF" first.');
+        return;
+      }
+
+      const title = document.getElementById('gif-title').value.trim();
+      const category = document.getElementById('gif-category').value;
+      const desc = document.getElementById('gif-desc').value.trim();
+      if (!title) return;
+
+      const btn = document.getElementById('btn-publish-gif');
+      btn.disabled = true;
+
+      try {
+        const id = 'gif_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        await putBlob(id, gifReadyBlob);
+        blobUrls[id] = URL.createObjectURL(gifReadyBlob);
+
+        const now = new Date();
+        state.clips.unshift({
+          id,
+          title,
+          desc,
+          category,
+          mediaType: 'gif',
+          duration: gifLenSec,
+          startSec: 0,
+          author: state.currentUser,
+          views: 1,
+          likes: [],
+          createdAt: Date.now(),
+          dateStr: now.toLocaleDateString(),
+          comments: []
+        });
+
+        saveMeta();
+        document.getElementById('gif-source-input').value = '';
+        document.getElementById('gif-title').value = '';
+        document.getElementById('gif-desc').value = '';
+        document.getElementById('gif-convert-controls').classList.add('hidden');
+        document.getElementById('gif-result-box').classList.add('hidden');
+        document.getElementById('gif-encode-progress').textContent = '';
+        gifReadyBlob = null;
+
+        setTab('home');
+        renderAll();
+        setNotice('Published GIF "' + title + '".');
+      } catch (err) {
+        setNotice('Could not save GIF to IndexedDB.');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // LIKES, SUBSCRIPTIONS, COMMENTS & DELETION
+    // =========================================================================
+    function toggleLike(clipId) {
+      if (!requireAccount()) return;
+      const clip = state.clips.find(c => c.id === clipId);
+      if (!clip) return;
+      const idx = clip.likes.indexOf(state.currentUser);
+      if (idx === -1) clip.likes.push(state.currentUser);
+      else clip.likes.splice(idx, 1);
+      saveMeta();
+      renderAll();
+      if (activeWatchId === clipId) renderWatchDetails(clip);
+    }
+
+    function toggleSubscribe(targetUsername) {
+      if (!requireAccount()) return;
+      const me = getCurrentUser();
+      if (!me || me.username === targetUsername) return;
+      const idx = me.subscriptions.indexOf(targetUsername);
+      if (idx === -1) me.subscriptions.push(targetUsername);
+      else me.subscriptions.splice(idx, 1);
+      saveMeta();
+      renderAll();
+      if (activeWatchId) {
+        const clip = state.clips.find(c => c.id === activeWatchId);
+        if (clip) renderWatchDetails(clip);
+      }
+    }
+
+    async function deleteClip(clipId) {
+      if (!requireAccount()) return;
+      const idx = state.clips.findIndex(c => c.id === clipId);
+      if (idx === -1) return;
+      const clip = state.clips[idx];
+      if (clip.author !== state.currentUser) return;
+
+      if (blobUrls[clipId]) {
+        URL.revokeObjectURL(blobUrls[clipId]);
+        delete blobUrls[clipId];
+      }
+      await removeBlob(clipId);
+      state.clips.splice(idx, 1);
+      saveMeta();
+      if (activeWatchId === clipId) closeWatchModal();
+      renderAll();
+      setNotice('Deleted "' + clip.title + '".');
+    }
+
+    function addComment(clipId, text) {
+      if (!requireAccount()) return;
+      const clean = text.trim();
+      if (!clean) return;
+      const clip = state.clips.find(c => c.id === clipId);
+      if (!clip) return;
+
+      clip.comments.push({
+        id: 'cmt_' + Date.now(),
+        author: state.currentUser,
+        text: clean,
+        dateStr: new Date().toLocaleDateString()
+      });
+      saveMeta();
+      renderSidebar();
+      renderFeed();
+      if (activeWatchId === clipId) renderWatchComments(clip);
+    }
+
+    // =========================================================================
+    // WATCH MODAL
+    // =========================================================================
+    function openWatchModal(clipId) {
+      if (!requireAccount()) return;
+      const clip = state.clips.find(c => c.id === clipId);
+      if (!clip) return;
+
+      activeWatchId = clipId;
+      clip.views += 1;
+      saveMeta();
+
+      document.getElementById('watch-title').textContent = clip.title;
+      const stage = document.getElementById('watch-stage');
+      const url = blobUrls[clip.id];
+
+      if (!url) {
+        stage.innerHTML = '<div style="color:#cccccc; padding:24px;">Media blob missing from IndexedDB.</div>';
+      } else if (clip.mediaType === 'gif') {
+        stage.innerHTML = '<img src="' + url + '" alt="' + escapeHtml(clip.title) + '" />';
+      } else {
+        stage.innerHTML = '<video id="watch-video-el" src="' + url + '" controls autoplay playsinline></video>';
+        const vid = document.getElementById('watch-video-el');
+        const startAt = clip.startSec || 0;
+        const endAt = startAt + Math.min(10, clip.duration || 10);
+        vid.onloadedmetadata = () => {
+          vid.currentTime = startAt;
+        };
+        vid.ontimeupdate = () => {
+          if (vid.currentTime >= endAt || vid.currentTime < startAt) {
+            vid.currentTime = startAt;
+            vid.play().catch(() => {});
+          }
+        };
+      }
+
+      renderWatchDetails(clip);
+      renderWatchComments(clip);
+      document.getElementById('watch-comment-input').value = '';
+      document.getElementById('watch-modal').classList.add('open');
+    }
+
+    function renderWatchDetails(clip) {
+      const me = getCurrentUser();
+      const liked = me && clip.likes.includes(me.username);
+      const isOwner = me && clip.author === me.username;
+      const isSub = me && me.subscriptions.includes(clip.author);
+
+      document.getElementById('watch-meta').innerHTML =
+        'By <strong>' + escapeHtml(clip.author) + '</strong> &bull; ' +
+        escapeHtml(clip.category) + ' &bull; ' +
+        clip.views + ' views &bull; ' +
+        clip.likes.length + ' likes &bull; ' +
+        clip.comments.length + ' comments &bull; ' +
+        escapeHtml(clip.dateStr);
+
+      document.getElementById('watch-desc').textContent = clip.desc || '';
+
+      const likeBtn = document.getElementById('watch-like-btn');
+      likeBtn.textContent = (liked ? 'Liked' : 'Like') + ' (' + clip.likes.length + ')';
+      likeBtn.className = liked ? 'btn btn-active' : 'btn';
+      likeBtn.onclick = () => toggleLike(clip.id);
+
+      const subBtn = document.getElementById('watch-sub-btn');
+      if (isOwner) {
+        subBtn.classList.add('hidden');
+      } else {
+        subBtn.classList.remove('hidden');
+        subBtn.textContent = isSub ? 'Subscribed' : 'Subscribe';
+        subBtn.onclick = () => toggleSubscribe(clip.author);
+      }
+
+      const delBtn = document.getElementById('watch-del-btn');
+      if (isOwner) {
+        delBtn.classList.remove('hidden');
+        delBtn.onclick = () => deleteClip(clip.id);
+      } else {
+        delBtn.classList.add('hidden');
+      }
+    }
+
+    function renderWatchComments(clip) {
+      const box = document.getElementById('watch-comments-list');
+      if (!clip.comments.length) {
+        box.innerHTML = '<div class="empty-msg" style="padding:10px;">No comments yet.</div>';
+        return;
+      }
+      box.innerHTML = [...clip.comments].reverse().map(c =>
+        '<div class="comment-item">' +
+          '<strong>' + escapeHtml(c.author) + '</strong> <span class="panel-sub">(' + escapeHtml(c.dateStr) + ')</span>' +
+          '<div>' + escapeHtml(c.text) + '</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function handleWatchCommentSubmit(e) {
+      e.preventDefault();
+      if (!activeWatchId) return;
+      const input = document.getElementById('watch-comment-input');
+      addComment(activeWatchId, input.value);
+      input.value = '';
+    }
+
+    function handleWatchBackdropClick(e) {
+      if (e.target.id === 'watch-modal') closeWatchModal();
+    }
+
+    function closeWatchModal() {
+      const vid = document.getElementById('watch-video-el');
+      if (vid) vid.pause();
+      activeWatchId = null;
+      document.getElementById('watch-modal').classList.remove('open');
+      renderAll();
+    }
+
+    // =========================================================================
+    // NAVIGATION, SORT, CATEGORY & SEARCH
+    // =========================================================================
+    function setTab(tabName) {
+      if ((tabName === 'upload' || tabName === 'gif' || tabName === 'subscriptions' || tabName === 'mychannel') && !requireAccount()) {
+        return;
+      }
+      state.tab = tabName;
+
+      ['home', 'subscriptions', 'channels', 'mychannel', 'upload', 'gif'].forEach(t => {
+        const el = document.getElementById('nav-' + t);
+        if (el) el.className = t === tabName ? 'nav-btn active' : 'nav-btn';
+      });
+
+      document.getElementById('view-feed').classList.toggle('hidden', !['home', 'subscriptions', 'mychannel'].includes(tabName));
+      document.getElementById('view-channels').classList.toggle('hidden', tabName !== 'channels');
+      document.getElementById('view-upload').classList.toggle('hidden', tabName !== 'upload');
+      document.getElementById('view-gif').classList.toggle('hidden', tabName !== 'gif');
+
+      const me = getCurrentUser();
+      if (me) {
+        document.getElementById('video-uploader-label').textContent = me.username;
+        document.getElementById('gif-uploader-label').textContent = me.username;
+      }
+
+      const headings = {
+        home: 'Clips Being Watched Now',
+        subscriptions: 'Subscribed Channels',
+        mychannel: me ? me.username + "'s Channel" : 'My Channel'
+      };
+      document.getElementById('feed-heading').textContent = headings[tabName] || 'Clips Being Watched Now';
+      document.getElementById('spotlight-panel').classList.toggle('hidden', tabName !== 'home');
+
+      renderAll();
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      document.querySelectorAll('#category-filters .cat-btn').forEach(btn => {
+        btn.className = btn.getAttribute('data-cat') === cat ? 'cat-btn active' : 'cat-btn';
+      });
+      renderFeed();
+    }
+
+    function setSort(sortKey) {
+      state.sort = sortKey;
+      ['newest', 'views', 'likes'].forEach(k => {
+        const btn = document.getElementById('sort-' + k);
+        if (btn) btn.className = k === sortKey ? 'btn btn-active' : 'btn';
+      });
+      renderFeed();
+    }
+
+    function toggleListView() {
+      state.listView = !state.listView;
+      const btn = document.getElementById('btn-list-mode');
+      btn.className = state.listView ? 'btn btn-active' : 'btn';
+      renderFeed();
+    }
+
+    function handleSearchInput(val) {
+      state.search = val.trim().toLowerCase();
+      if (['upload', 'gif', 'channels'].includes(state.tab)) {
+        setTab('home');
+      } else {
+        renderFeed();
+      }
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      handleSearchInput(document.getElementById('search-input').value);
+    }
+
+    // =========================================================================
+    // RENDERING
+    // =========================================================================
+    function renderThumbMedia(clip) {
+      const url = blobUrls[clip.id];
+      if (!url) {
+        return '<div style="color:#bbbbbb; font-size:11px; padding-top:45px; text-align:center;">No media</div>';
+      }
+      if (clip.mediaType === 'gif') {
+        return '<img src="' + url + '" alt="' + escapeHtml(clip.title) + '" />';
+      }
+      const start = clip.startSec || 0;
+      const end = start + Math.min(10, clip.duration || 10);
+      return '<video src="' + url + '#t=' + start.toFixed(1) + ',' + end.toFixed(1) + '" autoplay loop muted playsinline></video>';
+    }
+
+    function renderSpotlight() {
+      const box = document.getElementById('spotlight-content');
+      if (!state.clips.length) {
+        box.innerHTML = '<div class="empty-msg">No clips or GIFs uploaded yet. Use <strong>Upload</strong> or <strong>GIF Studio</strong> to add one.</div>';
+        return;
+      }
+      const latest = state.clips[0];
+      const durText = latest.mediaType === 'gif' ? 'GIF' : Math.min(10, latest.duration || 10).toFixed(1) + 's';
+
+      box.innerHTML =
+        '<div class="spotlight-row">' +
+          '<div class="spotlight-thumb" onclick="openWatchModal(\'' + latest.id + '\')">' +
+            renderThumbMedia(latest) +
+            '<span class="type-tag ' + (latest.mediaType === 'gif' ? 'gif' : '') + '">' + (latest.mediaType === 'gif' ? 'GIF' : '10s') + '</span>' +
+            '<span class="dur-tag">' + durText + '</span>' +
+          '</div>' +
+          '<div style="min-width:0; flex:1;">' +
+            '<div style="font-size:14px; font-weight:bold; margin-bottom:4px;">' +
+              '<a href="#watch" onclick="openWatchModal(\'' + latest.id + '\'); return false;">' + escapeHtml(latest.title) + '</a>' +
+            '</div>' +
+            (latest.desc ? '<div style="margin-bottom:6px; color:#333333;">' + escapeHtml(latest.desc) + '</div>' : '') +
+            '<div class="clip-meta">' +
+              'By <strong>' + escapeHtml(latest.author) + '</strong> &bull; ' +
+              'Category: <strong>' + escapeHtml(latest.category) + '</strong><br/>' +
+              latest.views + ' views &bull; ' +
+              latest.likes.length + ' likes &bull; ' +
+              latest.comments.length + ' comments &bull; ' +
+              escapeHtml(latest.dateStr) +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function getFilteredClips() {
+      const me = getCurrentUser();
+      let list = state.clips.slice();
+
+      if (state.tab === 'subscriptions') {
+        const subs = me ? me.subscriptions : [];
+        list = list.filter(c => subs.includes(c.author));
+      } else if (state.tab === 'mychannel') {
+        list = list.filter(c => me && c.author === me.username);
+      }
+
+      if (state.category !== 'All') {
+        list = list.filter(c => c.category === state.category);
+      }
+
+      if (state.search) {
+        list = list.filter(c =>
+          c.title.toLowerCase().includes(state.search) ||
+          (c.desc && c.desc.toLowerCase().includes(state.search)) ||
+          c.author.toLowerCase().includes(state.search) ||
+          c.category.toLowerCase().includes(state.search)
+        );
+      }
+
+      if (state.sort === 'views') {
+        list.sort((a, b) => b.views - a.views);
+      } else if (state.sort === 'likes') {
+        list.sort((a, b) => b.likes.length - a.likes.length);
+      } else {
+        list.sort((a, b) => b.createdAt - a.createdAt);
+      }
+
+      return list;
+    }
+
+    function renderFeed() {
+      const container = document.getElementById('clips-container');
+      const items = getFilteredClips();
+      const me = getCurrentUser();
+
+      if (!items.length) {
+        container.innerHTML = '<div class="empty-msg">No clips found matching this view.</div>';
+        return;
+      }
+
+      container.className = state.listView ? 'panel-body clips-list' : 'panel-body clips-grid';
+
+      container.innerHTML = items.map(clip => {
+        const liked = me && clip.likes.includes(me.username);
+        const isOwner = me && clip.author === me.username;
+        const durLabel = clip.mediaType === 'gif' ? 'GIF' : Math.min(10, clip.duration || 10).toFixed(1) + 's';
+        const badgeClass = clip.mediaType === 'gif' ? 'type-tag gif' : 'type-tag';
+        const badgeText = clip.mediaType === 'gif' ? 'GIF' : '10s';
+
+        const metaHtml =
+          '<div class="clip-meta">' +
+            'By <strong>' + escapeHtml(clip.author) + '</strong> &bull; ' + escapeHtml(clip.category) + '<br/>' +
+            clip.views + ' views &bull; ' + clip.likes.length + ' likes &bull; ' + clip.comments.length + ' comments &bull; ' + escapeHtml(clip.dateStr) +
+          '</div>';
+
+        const actionsHtml =
+          '<div class="clip-actions">' +
+            '<button type="button" class="' + (liked ? 'btn btn-active' : 'btn') + '" onclick="toggleLike(\'' + clip.id + '\')">' +
+              (liked ? 'Liked' : 'Like') + ' (' + clip.likes.length + ')' +
+            '</button>' +
+            '<button type="button" class="btn" onclick="openWatchModal(\'' + clip.id + '\')">Comments (' + clip.comments.length + ')</button>' +
+            (isOwner ? '<button type="button" class="btn" style="color:#a00000;" onclick="deleteClip(\'' + clip.id + '\')">Delete</button>' : '') +
+          '</div>';
+
+        if (state.listView) {
+          return (
+            '<div class="clip-list-row">' +
+              '<div class="list-thumb-box" onclick="openWatchModal(\'' + clip.id + '\')">' +
+                renderThumbMedia(clip) +
+                '<span class="' + badgeClass + '">' + badgeText + '</span>' +
+                '<span class="dur-tag">' + durLabel + '</span>' +
+              '</div>' +
+              '<div style="min-width:0; flex:1;">' +
+                '<div class="clip-title" style="margin-top:0;"><a href="#watch" onclick="openWatchModal(\'' + clip.id + '\'); return false;">' + escapeHtml(clip.title) + '</a></div>' +
+                (clip.desc ? '<div style="font-size:11px; color:#333333; margin-bottom:3px;">' + escapeHtml(clip.desc) + '</div>' : '') +
+                metaHtml +
+                actionsHtml +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        return (
+          '<div class="clip-card">' +
+            '<div class="thumb-box" onclick="openWatchModal(\'' + clip.id + '\')">' +
+              renderThumbMedia(clip) +
+              '<span class="' + badgeClass + '">' + badgeText + '</span>' +
+              '<span class="dur-tag">' + durLabel + '</span>' +
+            '</div>' +
+            '<div class="clip-title"><a href="#watch" onclick="openWatchModal(\'' + clip.id + '\'); return false;">' + escapeHtml(clip.title) + '</a></div>' +
+            metaHtml +
+            actionsHtml +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function getSubscriberCount(username) {
+      return state.users.filter(u => Array.isArray(u.subscriptions) && u.subscriptions.includes(username)).length;
+    }
+
+    function renderSidebar() {
+      const me = getCurrentUser();
+      const topBar = document.getElementById('top-session-bar');
+      const accBox = document.getElementById('sidebar-account');
+
+      if (!me) {
+        topBar.innerHTML =
+          '<a href="#login" onclick="openAuthModal(\'login\'); return false;">Sign In</a> | ' +
+          '<a href="#register" onclick="openAuthModal(\'register\'); return false;">Register</a>';
+
+        accBox.innerHTML =
+          '<div class="panel-title" style="margin-bottom:4px;">Account Required</div>' +
+          '<div class="clip-meta" style="margin-bottom:8px;">Sign in or register to upload and interact.</div>' +
+          '<div style="display:flex; gap:6px;">' +
+            '<button type="button" class="btn btn-primary" style="flex:1;" onclick="openAuthModal(\'login\')">Sign In</button>' +
+            '<button type="button" class="btn" style="flex:1;" onclick="openAuthModal(\'register\')">Register</button>' +
+          '</div>';
+      } else {
+        topBar.innerHTML =
+          'Signed in as <strong>' + escapeHtml(me.username) + '</strong> | ' +
+          '<a href="#upload" onclick="setTab(\'upload\'); return false;">Upload</a> | ' +
+          '<a href="#signout" onclick="signOut(); return false;">Sign Out</a>';
+
+        accBox.innerHTML =
+          '<div class="panel-title" style="margin-bottom:4px;">Loop Yourself</div>' +
+          '<div style="margin-bottom:8px;">Welcome back, <strong>' + escapeHtml(me.username) + '</strong>!</div>' +
+          '<div style="display:flex; flex-direction:column; gap:5px;">' +
+            '<button type="button" class="btn btn-primary" onclick="setTab(\'upload\')">+ Upload 10s Clip</button>' +
+            '<button type="button" class="btn btn-blue" onclick="setTab(\'gif\')">Make / Upload GIF</button>' +
+            '<button type="button" class="btn" onclick="setTab(\'mychannel\')">My Channel</button>' +
+          '</div>';
+      }
+
+      // Top Channels
+      const chanBox = document.getElementById('sidebar-channels');
+      if (!state.users.length) {
+        chanBox.innerHTML = '<div class="empty-msg" style="padding:10px;">No registered channels yet.</div>';
+      } else {
+        const ranked = state.users.slice().sort((a, b) => getSubscriberCount(b.username) - getSubscriberCount(a.username));
+        chanBox.innerHTML = ranked.slice(0, 6).map(u => {
+          const subs = getSubscriberCount(u.username);
+          const clipCount = state.clips.filter(c => c.author === u.username).length;
+          return (
+            '<div class="channel-row">' +
+              '<div class="channel-left">' +
+                '<span class="avatar-sq" style="background:' + escapeHtml(u.color) + ';">' + escapeHtml(u.initials) + '</span>' +
+                '<strong>' + escapeHtml(u.username) + '</strong>' +
+              '</div>' +
+              '<span class="panel-sub">' + subs + ' subs &bull; ' + clipCount + ' clips</span>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      // Recent Community Comments
+      const cmtBox = document.getElementById('sidebar-comments');
+      const allComments = [];
+      state.clips.forEach(clip => {
+        clip.comments.forEach(c => {
+          allComments.push({ ...c, clipId: clip.id, clipTitle: clip.title });
+        });
+      });
+
+      if (!allComments.length) {
+        cmtBox.innerHTML = '<div class="empty-msg" style="padding:10px;">No comments yet.</div>';
+      } else {
+        cmtBox.innerHTML = allComments.slice(-5).reverse().map(c =>
+          '<div class="comment-item">' +
+            '<strong>' + escapeHtml(c.author) + '</strong> on ' +
+            '<a href="#watch" onclick="openWatchModal(\'' + c.clipId + '\'); return false;">[' + escapeHtml(c.clipTitle) + ']</a>' +
+            '<div>&ldquo;' + escapeHtml(c.text) + '&rdquo;</div>' +
+          '</div>'
+        ).join('');
+      }
+    }
+
+    function renderChannelsDirectory() {
+      const body = document.getElementById('channels-directory-body');
+      if (!state.users.length) {
+        body.innerHTML = '<div class="empty-msg">No registered channels yet.</div>';
+        return;
+      }
+      const me = getCurrentUser();
+      body.innerHTML = state.users.map(u => {
+        const subs = getSubscriberCount(u.username);
+        const clipCount = state.clips.filter(c => c.author === u.username).length;
+        const isSelf = me && me.username === u.username;
+        const isSub = me && me.subscriptions.includes(u.username);
+
+        return (
+          '<div class="channel-row">' +
+            '<div class="channel-left">' +
+              '<span class="avatar-sq" style="background:' + escapeHtml(u.color) + ';">' + escapeHtml(u.initials) + '</span>' +
+              '<div>' +
+                '<strong>' + escapeHtml(u.username) + '</strong>' +
+                '<div class="panel-sub">' + subs + ' subscribers &bull; ' + clipCount + ' clips</div>' +
+              '</div>' +
+            '</div>' +
+            (!isSelf
+              ? '<button type="button" class="' + (isSub ? 'btn btn-active' : 'btn') + '" onclick="toggleSubscribe(\'' + escapeHtml(u.username) + '\')">' + (isSub ? 'Subscribed' : 'Subscribe') + '</button>'
+              : '<span class="panel-sub">You</span>') +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderSpotlight();
+      renderFeed();
+      renderChannelsDirectory();
+    }
+
+    // =========================================================================
+    // HELPERS & STARTUP
+    // =========================================================================
+    function setNotice(msg) {
+      document.getElementById('notice-text').textContent = msg;
+      document.getElementById('notice-wrapper').classList.remove('hidden');
+    }
+
+    function clearNotice() {
+      document.getElementById('notice-wrapper').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadMeta();
+      await hydrateBlobs();
+      renderAll();
+      if (!getCurrentUser()) {
+        openAuthModal(state.users.length ? 'login' : 'register');
+      }
+    });
+  </script>
+</body>
+</html>
