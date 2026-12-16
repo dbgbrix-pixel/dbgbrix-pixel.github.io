@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AstroImg - Submit Own Images</title>
+<style>
+
+  body {
+    background-color: #ffffff;
+    color: #111111;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    margin: 20px;
+    padding: 0;
+  }
+  a {
+    color: #0000ee;
+    text-decoration: underline;
+  }
+  a:visited {
+    color: #551a8b;
+  }
+  a:hover {
+    color: #cc0000;
+  }
+  table.layout {
+    width: 820px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    border: 1px solid #999999;
+    background-color: #ffffff;
+  }
+  td.header {
+    background-color: #efefef;
+    border-bottom: 1px solid #999999;
+    padding: 12px 15px;
+  }
+  .title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #000000;
+  }
+  .subtitle {
+    font-size: 12px;
+    color: #444444;
+    margin-top: 2px;
+  }
+  td.nav {
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #cccccc;
+    padding: 7px 15px;
+    font-size: 12px;
+  }
+  td.nav a {
+    font-weight: bold;
+    margin-right: 12px;
+  }
+  td.sidebar {
+    width: 195px;
+    vertical-align: top;
+    background-color: #fafafa;
+    border-right: 1px solid #cccccc;
+    padding: 12px;
+  }
+  td.main {
+    vertical-align: top;
+    padding: 15px;
+  }
+  .section-head {
+    font-weight: bold;
+    font-size: 13px;
+    background-color: #eeeeee;
+    border: 1px solid #cccccc;
+    padding: 4px 8px;
+    margin-bottom: 8px;
+    color: #000000;
+  }
+  ul.cat-list {
+    margin: 0 0 15px 18px;
+    padding: 0;
+  }
+  ul.cat-list li {
+    margin-bottom: 4px;
+  }
+  .active-cat {
+    font-weight: bold;
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+  table.grid {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+  }
+  table.grid td {
+    border: 1px solid #cccccc;
+    padding: 10px;
+    width: 50%;
+    vertical-align: top;
+    text-align: center;
+    background-color: #ffffff;
+  }
+  .thumb {
+    max-width: 260px;
+    max-height: 200px;
+    border: 1px solid #888888;
+    margin-bottom: 6px;
+  }
+  .item-title {
+    font-weight: bold;
+    font-size: 13px;
+    color: #000000;
+  }
+  .item-meta {
+    font-size: 11px;
+    color: #444444;
+    margin-top: 3px;
+  }
+  input[type="text"], input[type="email"], select, textarea {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    border: 1px solid #888888;
+    padding: 4px;
+    background-color: #ffffff;
+    color: #111111;
+  }
+  button, input[type="submit"] {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    padding: 4px 10px;
+    background-color: #e8e8e8;
+    border: 1px solid #777777;
+    color: #000000;
+    cursor: pointer;
+  }
+  button:hover, input[type="submit"]:hover {
+    background-color: #dcdcdc;
+  }
+  .box {
+    border: 1px solid #cccccc;
+    background-color: #fafafa;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  td.footer {
+    background-color: #efefef;
+    border-top: 1px solid #cccccc;
+    padding: 8px 15px;
+    font-size: 11px;
+    color: #555555;
+    text-align: center;
+  }
+
+  table.form-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  table.form-table td {
+    padding: 5px 4px;
+    vertical-align: top;
+  }
+  table.form-table td.label-col {
+    width: 165px;
+    font-weight: bold;
+  }
+  ol.rules {
+    margin: 6px 0 6px 20px;
+    padding: 0;
+    line-height: 1.6;
+  }
+  ol.rules li {
+    margin-bottom: 5px;
+  }
+  .email-box {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 14px;
+    font-weight: bold;
+    background-color: #ffffff;
+    border: 1px solid #888888;
+    padding: 5px 8px;
+    display: inline-block;
+    margin-right: 6px;
+  }
+</style>
+</head>
+<body>
+
+<table class="layout">
+  <tr>
+    <td class="header">
+      <div class="title">AstroImg</div>
+      <div class="subtitle">Astronomy Image Directory</div>
+    </td>
+  </tr>
+  <tr>
+    <td class="nav">
+      <a href="index.html">Home</a>
+      <a href="submit.html">Submit Own Images</a>
+      <a href="quiz.html">Daily Quiz</a>
+    </td>
+  </tr>
+  <tr>
+    <td class="main">
+
+      <div class="section-head">Submission Rules</div>
+      <div class="box">
+        <ol class="rules">
+          <li><b>Original Work Only:</b> Submit only photographs you captured yourself or have written permission to share.</li>
+          <li><b>No AI-Generated Images:</b> Real telescope, camera, or tracked lens captures only. Standard stacking and calibration are allowed.</li>
+          <li><b>Supported Formats:</b> Attach images as <b>.JPG</b>, <b>.PNG</b>, or <b>.GIF</b> (maximum 8 MB per file).</li>
+          <li><b>Include Catalog Name:</b> Provide the object designation (e.g., M42, NGC 7000, Saturn) and the matching category.</li>
+          <li><b>Clean Framing:</b> Small corner credits are fine; large watermarks across the object will not be added.</li>
+        </ol>
+      </div>
+
+      <div class="section-head">Direct Email Address</div>
+      <div class="box">
+        <div style="margin-bottom: 6px;">Copy the address below to send your image attachment directly:</div>
+        <span class="email-box" id="target-email">submissions@astroimg-archive.org</span>
+        <button type="button" onclick="copyEmail()">Copy Email</button>
+        <span id="copy-status" style="color: #007700; font-weight: bold; margin-left: 8px;"></span>
+      </div>
+
+      <div class="section-head">Prepare &amp; Send Submission</div>
+      <div class="box" style="margin-bottom: 0;">
+        <p style="margin-top: 0;">Fill out your capture details below. Clicking <b>Open Email with Details</b> opens your default email app with everything pre-filled, or click <b>Copy Formatted Message</b> to paste into webmail (Gmail, Outlook, Yahoo). Remember to attach your image file before sending.</p>
+
+        <form onsubmit="openMailto(event)">
+          <table class="form-table">
+            <tr>
+              <td class="label-col">Object Name:</td>
+              <td><input type="text" id="f-object" style="width: 320px;" required></td>
+            </tr>
+            <tr>
+              <td class="label-col">Category:</td>
+              <td>
+                <select id="f-category" style="width: 200px;">
+                  <option value="Nebulae">Nebulae</option>
+                  <option value="Galaxies">Galaxies</option>
+                  <option value="Planets">Planets</option>
+                  <option value="Moon">Moon</option>
+                  <option value="Star Clusters">Star Clusters</option>
+                  <option value="Comets">Comets</option>
+                  <option value="Other">Other</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td class="label-col">Observer / Credit Name:</td>
+              <td><input type="text" id="f-observer" style="width: 320px;" required></td>
+            </tr>
+            <tr>
+              <td class="label-col">Date Captured:</td>
+              <td><input type="text" id="f-date" style="width: 200px;"></td>
+            </tr>
+            <tr>
+              <td class="label-col">Telescope / Lens:</td>
+              <td><input type="text" id="f-scope" style="width: 320px;"></td>
+            </tr>
+            <tr>
+              <td class="label-col">Camera &amp; Exposure:</td>
+              <td><input type="text" id="f-camera" style="width: 320px;"></td>
+            </tr>
+            <tr>
+              <td class="label-col">Notes:</td>
+              <td><textarea id="f-notes" rows="3" style="width: 320px;"></textarea></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td style="padding-top: 8px;">
+                <input type="submit" value="Open Email with Details">
+                <button type="button" onclick="copyFormattedMessage()">Copy Formatted Message</button>
+                <span id="form-status" style="color: #007700; font-weight: bold; margin-left: 8px;"></span>
+              </td>
+            </tr>
+          </table>
+        </form>
+      </div>
+
+    </td>
+  </tr>
+  <tr>
+    <td class="footer">
+      AstroImg Directory &mdash; Loaded from astro.txt
+    </td>
+  </tr>
+</table>
+
+<script>
+  // Replace this with your actual email address
+  var ADMIN_EMAIL = "submissions@astroimg-archive.org";
+  document.getElementById("target-email").textContent = ADMIN_EMAIL;
+
+  function buildMessageBody() {
+    var obj = document.getElementById("f-object").value.trim();
+    var cat = document.getElementById("f-category").value;
+    var obs = document.getElementById("f-observer").value.trim();
+    var dt = document.getElementById("f-date").value.trim();
+    var scope = document.getElementById("f-scope").value.trim();
+    var cam = document.getElementById("f-camera").value.trim();
+    var notes = document.getElementById("f-notes").value.trim();
+
+    var lines = [
+      "AstroImg Image Submission",
+      "-------------------------",
+      "Object Name: " + obj,
+      "Category: " + cat,
+      "Observer / Credit: " + obs,
+      "Date Captured: " + dt,
+      "Telescope / Lens: " + scope,
+      "Camera & Exposure: " + cam,
+      "Notes: " + notes,
+      "",
+      "astro.txt entry line:",
+      cat + " | " + obj + " | images/FILENAME.jpg | " + (scope ? scope + ", " : "") + obs,
+      "",
+      "[Remember to attach your image file to this email before sending]"
+    ];
+    return lines.join("\n");
+  }
+
+  function copyString(str, statusId, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).then(function() {
+        showStatus(statusId, label);
+      });
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = str;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showStatus(statusId, label);
+    }
+  }
+
+  function showStatus(id, text) {
+    var el = document.getElementById(id);
+    el.textContent = text;
+    setTimeout(function() {
+      el.textContent = "";
+    }, 3000);
+  }
+
+  function copyEmail() {
+    copyString(ADMIN_EMAIL, "copy-status", "Email copied to clipboard.");
+  }
+
+  function copyFormattedMessage() {
+    var body = buildMessageBody();
+    copyString(body, "form-status", "Formatted message copied. Paste it into your email.");
+  }
+
+  function openMailto(e) {
+    e.preventDefault();
+    var obj = document.getElementById("f-object").value.trim();
+    var subject = encodeURIComponent("AstroImg Submission: " + (obj || "New Image"));
+    var body = encodeURIComponent(buildMessageBody());
+    window.location.href = "mailto:" + ADMIN_EMAIL + "?subject=" + subject + "&body=" + body;
+  }
+</script>
+
+</body>
+</html>
